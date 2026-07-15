@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown学习教程</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.mobile-menu-btn {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1000;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 1.25rem;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e3a5f 0%, #2d5a87 100%);
+    color: white;
+    overflow-y: auto;
+    padding: 1.5rem;
+    z-index: 100;
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-header .subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.875rem;
+}
+
+.outline-list {
+    list-style: none;
+}
+
+.outline-list li {
+    margin-bottom: 0.5rem;
+}
+
+.outline-list a {
+    display: block;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.outline-list a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transform: translateX(5px);
+}
+
+.outline-list a.active {
+    background: #3b82f6;
+    color: white;
+    box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+}
+
+.main-content {
+    margin-left: 280px;
+    padding: 2rem 4rem;
+    max-width: 900px;
+    min-height: 100vh;
+}
+
+.section {
+    margin-bottom: 3rem;
+    scroll-margin-top: 2rem;
+}
+
+.section h2 {
+    font-size: 2rem;
+    color: #1e3a5f;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid #3b82f6;
+}
+
+.section h3 {
+    font-size: 1.35rem;
+    color: #2d5a87;
+    margin: 2rem 0 1rem;
+}
+
+.section h4 {
+    font-size: 1rem;
+    color: #64748b;
+    margin-bottom: 0.75rem;
+}
+
+.content-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.content-card p {
+    margin-bottom: 1rem;
+    color: #475569;
+}
+
+.example-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.example-item {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid #e2e8f0;
+}
+
+.example-item pre {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.875rem;
+}
+
+.example-item code {
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.rendered-content {
+    padding: 1rem;
+}
+
+.rendered-content h1 {
+    font-size: 1.5rem;
+    color: #1e3a5f;
+    margin-bottom: 0.5rem;
+}
+
+.rendered-content h2 {
+    font-size: 1.25rem;
+    color: #2d5a87;
+    margin-bottom: 0.5rem;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.rendered-content h3 {
+    font-size: 1.1rem;
+    color: #334155;
+    margin-bottom: 0.5rem;
+}
+
+.rendered-content h4,
+.rendered-content h5,
+.rendered-content h6 {
+    font-size: 1rem;
+    color: #475569;
+    margin-bottom: 0.5rem;
+}
+
+.rendered-content ul,
+.rendered-content ol {
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+}
+
+.rendered-content li {
+    margin-bottom: 0.25rem;
+}
+
+.rendered-content a {
+    color: #3b82f6;
+    text-decoration: none;
+}
+
+.rendered-content a:hover {
+    text-decoration: underline;
+}
+
+.rendered-content img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.rendered-content blockquote {
+    border-left: 4px solid #3b82f6;
+    padding-left: 1rem;
+    margin: 1rem 0;
+    color: #64748b;
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 0 8px 8px 0;
+}
+
+.rendered-content blockquote blockquote {
+    border-left-color: #64748b;
+}
+
+.rendered-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.rendered-content th,
+.rendered-content td {
+    border: 1px solid #e2e8f0;
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.rendered-content th {
+    background: #f1f5f9;
+    font-weight: 600;
+}
+
+.rendered-content hr {
+    border: none;
+    border-top: 2px solid #e2e8f0;
+    margin: 1.5rem 0;
+}
+
+.code-block {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.format-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.format-table th,
+.format-table td {
+    border: 1px solid #e2e8f0;
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.format-table th {
+    background: #f1f5f9;
+    font-weight: 600;
+}
+
+.format-table code {
+    background: #f1f5f9;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.875rem;
+}
+
+.tip-box {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-left: 4px solid #3b82f6;
+    padding: 1rem;
+    border-radius: 0 8px 8px 0;
+    margin-top: 1.5rem;
+    color: #1e40af;
+}
+
+.task-list {
+    list-style: none;
+    padding: 0;
+}
+
+.task-list li {
+    margin-bottom: 0.5rem;
+}
+
+.task-list input[type="checkbox"] {
+    margin-right: 0.5rem;
+}
+
+.footnote {
+    font-size: 0.875rem;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+.editor-container {
+    background: #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+.editor-header {
+    display: flex;
+    background: #0f172a;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #334155;
+}
+
+.tab {
+    padding: 0.5rem 1rem;
+    color: #94a3b8;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.tab:hover {
+    color: white;
+    background: #334155;
+}
+
+.tab.active {
+    color: white;
+    background: #3b82f6;
+}
+
+.editor-body {
+    height: 400px;
+}
+
+.editor-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100%;
+}
+
+.panel {
+    height: 100%;
+    border-right: 1px solid #334155;
+}
+
+.panel:last-child {
+    border-right: none;
+}
+
+.input-panel textarea {
+    width: 100%;
+    height: 100%;
+    background: #1e293b;
+    color: #e2e8f0;
+    border: none;
+    padding: 1rem;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9rem;
+    resize: none;
+    outline: none;
+    line-height: 1.5;
+}
+
+.input-panel textarea::placeholder {
+    color: #64748b;
+}
+
+.output-panel {
+    background: white;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.empty-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.empty-hint p {
+    margin-bottom: 0.5rem;
+}
+
+.footer {
+    text-align: center;
+    padding: 3rem 0;
+    margin-top: 2rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.footer p {
+    color: #64748b;
+    margin-bottom: 0.5rem;
+}
+
+.footer p:first-child {
+    font-size: 1.25rem;
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+    .main-content {
+        padding: 1.5rem 2rem;
+    }
+    
+    .example-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+        padding-top: 5rem;
+    }
+    
+    .section h2 {
+        font-size: 1.5rem;
+    }
+    
+    .editor-panels {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+    
+    .editor-body {
+        height: 500px;
+    }
+}
+    </style>
+</head>
+<body>
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>📝 Markdown教程</h1>
+            <p class="subtitle">通俗易懂，快速上手</p>
+        </div>
+        <ul class="outline-list">
+            <li><a href="#intro">简介</a></li>
+            <li><a href="#headings">标题</a></li>
+            <li><a href="#text-formatting">文本格式</a></li>
+            <li><a href="#lists">列表</a></li>
+            <li><a href="#links-images">链接与图片</a></li>
+            <li><a href="#code">代码</a></li>
+            <li><a href="#quotes">引用</a></li>
+            <li><a href="#tables">表格</a></li>
+            <li><a href="#dividers">分割线</a></li>
+            <li><a href="#task-lists">任务列表</a></li>
+            <li><a href="#footnotes">脚注</a></li>
+            <li><a href="#practice">在线练习</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <section id="intro" class="section">
+            <h2>什么是 Markdown？</h2>
+            <div class="content-card">
+                <p>Markdown 是一种轻量级的标记语言，它允许人们使用易读易写的纯文本格式编写文档。</p>
+                <p>Markdown 的设计目标是：<strong>让文档尽可能可读</strong>。</p>
+                <p>使用 Markdown 编写的文档可以轻松转换为 HTML、PDF、Word 等格式，广泛应用于：</p>
+                <ul>
+                    <li>GitHub、GitLab 等代码托管平台</li>
+                    <li>Notion、Obsidian 等笔记软件</li>
+                    <li>博客系统和文档管理工具</li>
+                </ul>
+                <div class="tip-box">
+                    💡 <strong>提示：</strong>本教程将带你从零开始学习 Markdown，每个语法都配有示例和效果展示。
+                </div>
+            </div>
+        </section>
+
+        <section id="headings" class="section">
+            <h2>标题</h2>
+            <div class="content-card">
+                <p>使用 <code>#</code> 符号来表示标题，<code>#</code> 的数量决定标题级别（1-6级）。</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <h4>Markdown 代码</h4>
+                        <pre><code># 一级标题
+## 二级标题
+### 三级标题
+#### 四级标题
+##### 五级标题
+###### 六级标题</code></pre>
+                    </div>
+                    <div class="example-item">
+                        <h4>渲染效果</h4>
+                        <div class="rendered-content">
+                            <h1>一级标题</h1>
+                            <h2>二级标题</h2>
+                            <h3>三级标题</h3>
+                            <h4>四级标题</h4>
+                            <h5>五级标题</h5>
+                            <h6>六级标题</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-box">
+                    💡 <strong>提示：</strong>建议在 <code>#</code> 和标题文字之间加一个空格，这是标准写法。
+                </div>
+            </div>
+        </section>
+
+        <section id="text-formatting" class="section">
+            <h2>文本格式</h2>
+            <div class="content-card">
+                <p>Markdown 支持多种文本格式，让你的内容更加丰富。</p>
+                <div class="format-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>格式</th>
+                                <th>Markdown 代码</th>
+                                <th>渲染效果</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>粗体</td>
+                                <td><code>**粗体文本**</code></td>
+                                <td><strong>粗体文本</strong></td>
+                            </tr>
+                            <tr>
+                                <td>斜体</td>
+                                <td><code>*斜体文本*</code></td>
+                                <td><em>斜体文本</em></td>
+                            </tr>
+                            <tr>
+                                <td>粗体+斜体</td>
+                                <td><code>***粗斜体文本***</code></td>
+                                <td><strong><em>粗斜体文本</em></strong></td>
+                            </tr>
+                            <tr>
+                                <td>删除线</td>
+                                <td><code>~~删除文本~~</code></td>
+                                <td><s>删除文本</s></td>
+                            </tr>
+                            <tr>
+                                <td>下划线</td>
+                                <td><code>&lt;u&gt;下划线&lt;/u&gt;</code></td>
+                                <td><u>下划线</u></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="lists" class="section">
+            <h2>列表</h2>
+            <div class="content-card">
+                <h3>无序列表</h3>
+                <p>使用 <code>-</code>、<code>*</code> 或 <code>+</code> 来创建无序列表。</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <h4>Markdown 代码</h4>
+                        <pre><code>- 苹果
+- 香蕉
+- 橙子</code></pre>
+                    </div>
+                    <div class="example-item">
+                        <h4>渲染效果</h4>
+                        <div class="rendered-content">
+                            <ul>
+                                <li>苹果</li>
+                                <li>香蕉</li>
+                                <li>橙子</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>有序列表</h3>
+                <p>使用数字加英文句点来创建有序列表。</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <h4>Markdown 代码</h4>
+                        <pre><code>1. 打开电脑
+2. 启动浏览器
+3. 访问网站</code></pre>
+                    </div>
+                    <div class="example-item">
+                        <h4>渲染效果</h4>
+                        <div class="rendered-content">
+                            <ol>
+                                <li>打开电脑</li>
+                                <li>启动浏览器</li>
+                                <li>访问网站</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>嵌套列表</h3>
+                <p>在列表项前添加缩进可以创建嵌套列表。</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <h4>Markdown 代码</h4>
+                        <pre><code>- 水果
+  - 苹果
+  - 香蕉
+- 蔬菜
+  - 胡萝卜
+  - 西红柿</code></pre>
+                    </div>
+                    <div class="example-item">
+                        <h4>渲染效果</h4>
+                        <div class="rendered-content">
+                            <ul>
+                                <li>水果
+                                    <ul>
+                                        <li>苹果</li>
+                                        <li>香蕉</li>
+                                    </ul>
+                                </li>
+                                <li>蔬菜
+                                    <ul>
+                                        <li>胡萝卜</li>
+                                        <li>西红柿</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="links-images" class="section">
+            <h2>链接与图片</h2>
+            <div class="content-card">
+                <h3>链接</h3>
+                <p>使用 <code>[链接文字](URL)</code> 的格式创建链接。</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <h4>Markdown 代码</h4>
+                        <pre><code>[访问GitHub](https://github.com)
+[百度一下](https://www.baidu.com)</code></pre>
+                    </div>
+                    <div class="example-item">
+                        <h4>渲染效果</h4>
+                        <div class="rendered-content">
+                            <p><a href="https://github.com" target="_blank">访问GitHub</a></p>
+                            <p><a href="https://www.baidu.com" target="_blank">百度一下</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>图片</h3>
+                <p>使用 <code>![图片说明](图片URL)</code> 的格式插入图片。</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <h4>Markdown 代码</h4>
+                        <pre><code>![示例图片](https://picsum.photos/200/100)</code></pre>
+                    </div>
+                    <div class="example-item">
+                        <h4>渲染效果</h4>
+                        <div class="rendered-content">
+                            <img src="https://picsum.photos/200/100" alt="示例图片">
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-box">
+                    💡 <strong>提示：</strong>图片说明用于图片无法显示时的替代文字，对无障碍访问很重要。
+                </div>
+            </div>
+        </section>
+
+        <section id="code" class="section">
+            <h2>代码</h2>
+            <div class="content-card">
+                <h3>行内代码</h3>
+                <p>使用反引号 <code>`</code> 包裹代码，可以在段落中插入代码。</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <h4>Markdown 代码</h4>
+                        <pre><code>使用 `print("Hello")` 打印消息</code></pre>
+                    </div>
+                    <div class="example-item">
+                        <h4>渲染效果</h4>
+                        <div class="rendered-content">
+                            <p>使用 <code>print("Hello")</code> 打印消息</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>代码块</h3>
+                <p>使用三个反引号 <code>```</code> 创建代码块，可以指定编程语言实现语法高亮。</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <h4>Markdown 代码</h4>
+                        <pre><code>```python
+def hello(name):
+    print(f"Hello, {name}!")
+
+hello("World")
+```</code></pre>
+                    </div>
+                    <div class="example-item">
+                        <h4>渲染效果</h4>
+                        <div class="rendered-content">
+                            <pre><code class="code-block">def hello(name):
+    print(f"Hello, {name}!")
+
+hello("World")</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quotes" class="section">
+            <h2>引用</h2>
+            <div class="content-card">
+                <p>使用 <code>&gt;</code> 创建引用块，常用于引用他人的话或重点内容。</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <h4>Markdown 代码</h4>
+                        <pre><code>&gt; 生活不止眼前的苟且，
+&gt; 还有诗和远方的田野。
+
+&gt;&gt; 这是嵌套引用</code></pre>
+                    </div>
+                    <div class="example-item">
+                        <h4>渲染效果</h4>
+                        <div class="rendered-content">
+                            <blockquote>
+                                生活不止眼前的苟且，
+                                <br>还有诗和远方的田野。
+                            </blockquote>
+                            <blockquote>
+                                <blockquote>这是嵌套引用</blockquote>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tables" class="section">
+            <h2>表格</h2>
+            <div class="content-card">
+                <p>使用竖线 <code>|</code> 和连字符 <code>-</code> 创建表格。</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <h4>Markdown 代码</h4>
+                        <pre><code>| 姓名 | 年龄 | 城市 |
+|------|------|------|
+| 张三 | 25 | 北京 |
+| 李四 | 30 | 上海 |</code></pre>
+                    </div>
+                    <div class="example-item">
+                        <h4>渲染效果</h4>
+                        <div class="rendered-content">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>姓名</th>
+                                        <th>年龄</th>
+                                        <th>城市</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>张三</td>
+                                        <td>25</td>
+                                        <td>北京</td>
+                                    </tr>
+                                    <tr>
+                                        <td>李四</td>
+                                        <td>30</td>
+                                        <td>上海</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-box">
+                    💡 <strong>提示：</strong>可以在连字符行使用 <code>:</code> 来控制对齐方式。
+                </div>
+            </div>
+        </section>
+
+        <section id="dividers" class="section">
+            <h2>分割线</h2>
+            <div class="content-card">
+                <p>使用三个或更多的 <code>-</code>、<code>*</code> 或 <code>_</code> 创建分割线。</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <h4>Markdown 代码</h4>
+                        <pre><code>---
+
+***
+
+___</code></pre>
+                    </div>
+                    <div class="example-item">
+                        <h4>渲染效果</h4>
+                        <div class="rendered-content">
+                            <hr>
+                            <hr>
+                            <hr>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="task-lists" class="section">
+            <h2>任务列表</h2>
+            <div class="content-card">
+                <p>使用 <code>- [ ]</code> 创建未完成任务，<code>- [x]</code> 创建已完成任务。</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <h4>Markdown 代码</h4>
+                        <pre><code>- [x] 学习标题语法
+- [x] 学习文本格式
+- [ ] 学习列表
+- [ ] 学习链接</code></pre>
+                    </div>
+                    <div class="example-item">
+                        <h4>渲染效果</h4>
+                        <div class="rendered-content">
+                            <ul class="task-list">
+                                <li><label><input type="checkbox" checked> 学习标题语法</label></li>
+                                <li><label><input type="checkbox" checked> 学习文本格式</label></li>
+                                <li><label><input type="checkbox"> 学习列表</label></li>
+                                <li><label><input type="checkbox"> 学习链接</label></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="footnotes" class="section">
+            <h2>脚注</h2>
+            <div class="content-card">
+                <p>使用 <code>[^脚注名称]</code> 创建脚注引用，在文档末尾定义脚注内容。</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <h4>Markdown 代码</h4>
+                        <pre><code>这是一段带有脚注的文本[^1]。
+
+[^1]: 这是脚注的内容。</code></pre>
+                    </div>
+                    <div class="example-item">
+                        <h4>渲染效果</h4>
+                        <div class="rendered-content">
+                            <p>这是一段带有脚注的文本<sup>[1]</sup>。</p>
+                            <p class="footnote"><sup>[1]</sup> 这是脚注的内容。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="practice" class="section">
+            <h2>在线练习</h2>
+            <div class="content-card">
+                <p>在下方编辑器中输入 Markdown 代码，实时查看渲染效果。</p>
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <span class="tab active" data-tab="input">✏️ 输入</span>
+                        <span class="tab" data-tab="output">👁️ 输出</span>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-panels">
+                            <div class="panel input-panel">
+                                <textarea id="markdownInput" placeholder="在这里输入 Markdown 代码...
+
+例如：
+# 我的标题
+
+**粗体文本** 和 *斜体文本*
+
+- 列表项 1
+- 列表项 2"></textarea>
+                            </div>
+                            <div class="panel output-panel" id="markdownOutput">
+                                <div class="empty-hint">
+                                    <p>📝 开始输入 Markdown 代码</p>
+                                    <p>实时预览将显示在这里</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>🎉 恭喜你完成了 Markdown 学习教程！</p>
+            <p>现在你可以在各种平台上使用 Markdown 编写文档了。</p>
+        </footer>
+    </main>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    initOutlineNavigation();
+    initMobileMenu();
+    initMarkdownEditor();
+});
+
+function initOutlineNavigation() {
+    const links = document.querySelectorAll('.outline-list a');
+    const sections = document.querySelectorAll('.section');
+
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                document.querySelector('.sidebar').classList.remove('open');
+            }
+        });
+    });
+
+    function updateActiveLink() {
+        let currentSectionId = '';
+        
+        sections.forEach(section => {
+            const rect = section.getBoundingClientRect();
+            if (rect.top <= 100 && rect.bottom >= 100) {
+                currentSectionId = section.id;
+            }
+        });
+
+        links.forEach(link => {
+            link.classList.remove('active');
+            const hrefId = link.getAttribute('href').substring(1);
+            if (hrefId === currentSectionId) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveLink);
+    updateActiveLink();
+}
+
+function initMobileMenu() {
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const sidebar = document.getElementById('sidebar');
+
+    menuBtn.addEventListener('click', function() {
+        sidebar.classList.toggle('open');
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!sidebar.contains(e.target) && !menuBtn.contains(e.target) && sidebar.classList.contains('open')) {
+            sidebar.classList.remove('open');
+        }
+    });
+}
+
+function initMarkdownEditor() {
+    const input = document.getElementById('markdownInput');
+    const output = document.getElementById('markdownOutput');
+    const tabs = document.querySelectorAll('.tab');
+
+    input.addEventListener('input', function() {
+        const markdown = this.value;
+        if (markdown.trim()) {
+            output.innerHTML = parseMarkdown(markdown);
+            output.querySelector('.empty-hint')?.remove();
+        } else {
+            output.innerHTML = `
+                <div class="empty-hint">
+                    <p>📝 开始输入 Markdown 代码</p>
+                    <p>实时预览将显示在这里</p>
+                </div>
+            `;
+        }
+    });
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            tabs.forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            
+            const panels = document.querySelectorAll('.panel');
+            panels.forEach(p => p.style.display = 'none');
+            
+            if (this.dataset.tab === 'input') {
+                panels[0].style.display = 'block';
+                panels[1].style.display = 'block';
+            }
+        });
+    });
+}
+
+function parseMarkdown(text) {
+    let html = text;
+    
+    html = html.replace(/```(\w+)?\n([\s\S]*?)```/g, function(match, lang, code) {
+        return `<pre><code class="code-block">${escapeHtml(code.trim())}</code></pre>`;
+    });
+    
+    html = html.replace(/`([^`]+)`/g, function(match, code) {
+        return `<code>${escapeHtml(code)}</code>`;
+    });
+    
+    html = html.replace(/^(#{1,6})\s+(.+)$/gm, function(match, hashes, text) {
+        const level = hashes.length;
+        return `<h${level}>${text}</h${level}>`;
+    });
+    
+    html = html.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+    html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    html = html.replace(/~~(.+?)~~/g, '<s>$1</s>');
+    
+    html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+    
+    html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
+    
+    html = html.replace(/^>\s*(.+)$/gm, '<blockquote>$1</blockquote>');
+    
+    html = html.replace(/^-{3,}$/gm, '<hr>');
+    
+    html = html.replace(/^(\d+)\.\s+(.+)$/gm, function(match, num, text) {
+        return `<li>${text}</li>`;
+    });
+    html = html.replace(/(<li>[\s\S]*?<\/li>)/g, function(match) {
+        if (!match.includes('</ol>')) {
+            return `<ol>${match}</ol>`;
+        }
+        return match;
+    });
+    
+    html = html.replace(/^[-*+]\s+(.+)$/gm, '<li>$1</li>');
+    html = html.replace(/(<li>[\s\S]*?<\/li>)/g, function(match) {
+        if (!match.includes('</ul>') && !match.includes('<ol>')) {
+            return `<ul>${match}</ul>`;
+        }
+        return match;
+    });
+    
+    html = html.replace(/^-\s+\[([ x])\]\s+(.+)$/gm, function(match, checked, text) {
+        const isChecked = checked === 'x' ? 'checked' : '';
+        return `<li><label><input type="checkbox" ${isChecked}> ${text}</label></li>`;
+    });
+    
+    html = html.replace(/\|(.+)\|\n\|[-:|]+\|\n((?:\|.+\|\n?)+)/g, function(match, headers, rows) {
+        const headerCells = headers.split('|').filter(cell => cell.trim()).map(cell => `<th>${cell.trim()}</th>`).join('');
+        const rowLines = rows.trim().split('\n');
+        const bodyRows = rowLines.map(line => {
+            const cells = line.split('|').filter(cell => cell.trim()).map(cell => `<td>${cell.trim()}</td>`).join('');
+            return `<tr>${cells}</tr>`;
+        }).join('');
+        return `<table><thead><tr>${headerCells}</tr></thead><tbody>${bodyRows}</tbody></table>`;
+    });
+    
+    html = html.replace(/\n\n/g, '</p><p>');
+    html = html.replace(/^(.+)$/gm, function(match) {
+        if (!match.startsWith('<') && !match.startsWith('</')) {
+            return `<p>${match}</p>`;
+        }
+        return match;
+    });
+    
+    html = html.replace(/<\/p><p>\s*<\/p><p>/g, '</p><p>');
+    
+    return html;
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+    </script>
+</body>
+</html>
